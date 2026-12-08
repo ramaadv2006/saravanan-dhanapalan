@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saravanan Dhanapalan | Advocate, Legal Educator &amp; Institution-Builder</title>
+  <meta name="description" content="Justice with Integrity. Education with Purpose. Peaceful Solutions for Every Disputes Through Mediation. Official portfolio of Saravanan Dhanapalan.">
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+  <!-- Permanent Animated Background Canvas & Architectural Filigree -->
+  <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+  <div class="ambient-grid"></div>
+
+  <!-- Permanent Fluid Ambient Gradient Orbs (Continuous Motion) -->
+  <div class="ambient-orb orb-maroon-1"></div>
+  <div class="ambient-orb orb-peach-1"></div>
+  <div class="ambient-orb orb-maroon-2"></div>
+  <div class="ambient-orb orb-peach-2"></div>
+
+  <!-- Top Scroll Progress Indicator (Peach Yellow Glow) -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       STICKY EXECUTIVE NAVIGATION (Peach & Maroon Theme)
+  ════════════════════════════════════════════════ -->
+  <header class="header-nav reveal-item anim-slide-down seq-1" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-crest" aria-label="Saravanan Dhanapalan Homepage">
+        <div class="crest-monogram">
+          <svg class="crest-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="10" fill="url(#crestGrad)" stroke="var(--peach-gold)" stroke-width="1.5"/>
+            <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="'Cinzel', serif" font-size="19" font-weight="800" fill="var(--peach-bright)">SD</text>
+            <defs>
+              <linearGradient id="crestGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4a0916"/>
+                <stop offset="1" stop-color="#230309"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-details">
+          <span class="brand-name">Saravanan Dhanapalan</span>
+          <span class="brand-title">Advocate · Legal Educator · Institution-Builder</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#institutions" class="nav-link">Institutional Leadership</a></li>
+          <li><a href="#leadership" class="nav-link">Public Leadership</a></li>
+          <li><a href="#contact" class="nav-cta-btn">Contact &amp; Desk</a></li>
+        </ul>
+      </nav>
+
+      <!-- Hamburger Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-menu-list">
+        <li><a href="#home" class="mobile-link">Home Page</a></li>
+        <li><a href="#about" class="mobile-link">About Saravanan Dhanapalan</a></li>
+        <li><a href="#institutions" class="mobile-link">Institutional Leadership</a></li>
+        <li><a href="#leadership" class="mobile-link">Public Leadership &amp; Service</a></li>
+        <li><a href="#contact" class="mobile-link mobile-highlight">Contact &amp; Institutional Desk</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════
+         1. HOME PAGE & MAIN BANNER
+    ════════════════════════════════════════════════ -->
+    <section id="home" class="section hero-section">
+      <div class="hero-ambient-orb orb-top"></div>
+      <div class="hero-ambient-orb orb-bottom"></div>
+
+      <div class="container">
+        <!-- Main Banner with Varied Luxury Animations -->
+        <div class="hero-banner">
+          <div class="peach-badge reveal-item anim-pop shimmer-sweep seq-1">
+            <span class="badge-dot"></span>
+            Advocate · Legal Educator · Institution-Builder
+          </div>
+          
+          <h1 class="hero-tagline">
+            <span class="tagline-line reveal-item anim-curtain seq-2">Justice with Integrity.</span>
+            <span class="tagline-line reveal-item anim-curtain seq-3">Education with Purpose.</span>
+            <span class="tagline-line reveal-item anim-curtain seq-4">Peaceful Solutions for Every Disputes Through Mediation.</span>
+          </h1>
+
+          <div class="banner-divider reveal-item anim-pop seq-5">
+            <span class="divider-line"></span>
+            <div class="divider-emblem float-emblem">
+              <!-- Premium Scales Emblem -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="emblem-svg">
+                <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                <path d="M7 21h10"/>
+                <path d="M12 3v18"/>
+                <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                <circle cx="12" cy="3" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <!-- Welcome Overview (Staggered Symmetrical Slide + Zoom Frame) -->
+        <div class="hero-overview-grid">
+          <!-- Portrait Image revealing with Slide-Right + Zoom-Settle -->
+          <div class="hero-portrait-card reveal-item anim-slide-right seq-1">
+            <div class="portrait-frame zoomable-portrait shimmer-sweep" data-caption="Saravanan Dhanapalan">
+              <div class="frame-gold-border"></div>
+              <img src="images/saravanan-portrait.jpg?v=3" alt="Saravanan Dhanapalan" class="portrait-img anim-zoom-img">
+              <div class="portrait-caption">
+                <span class="caption-name">Saravanan Dhanapalan</span>
+                <span class="caption-role">Advocate &amp; Institution-Builder</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Text revealing next with Curtain & Slide-Left -->
+          <div class="hero-narrative-card">
+            <span class="sub-label reveal-item anim-slide-down seq-2">Welcome Overview</span>
+            <h2 class="overview-title reveal-item anim-curtain seq-3">Using the Law to Protect, Educate, and Heal</h2>
+            <p class="overview-text reveal-item anim-curtain seq-4">
+              Saravanan Dhanapalan is an advocate, legal educator, and institution-builder. For over twenty-three years, his work has centered on a simple goal: using the law to protect ordinary citizens, running schools and colleges that build strong human character, and helping people settle disputes peacefully without painful court battles.
+            </p>
+            <div class="overview-actions reveal-item anim-pop seq-5">
+              <a href="#about" class="btn btn-primary shimmer-sweep">About Saravanan Dhanapalan</a>
+              <a href="#institutions" class="btn btn-outline">Institutional Leadership</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Pillars of Work (Elastic Pop-Up Cards) -->
+        <div class="pillars-section">
+          <div class="section-sub-header reveal-item anim-curtain seq-1">
+            <h3 class="pillars-heading">Three Pillars of Work</h3>
+          </div>
+
+          <div class="pillars-grid">
+            <!-- Pillar 1 -->
+            <div class="pillar-card tilt-card reveal-item anim-pop seq-2">
+              <div class="pillar-top-stripe"></div>
+              <div class="pillar-icon-box float-emblem">
+                <!-- Premium Legal Pillar Emblem -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                  <path d="M4 22h16"/>
+                  <path d="M4 2h16"/>
+                  <path d="m2 7 10-5 10 5v2H2z"/>
+                  <path d="M6 9v10"/>
+                  <path d="M10 9v10"/>
+                  <path d="M14 9v10"/>
+                  <path d="M18 9v10"/>
+                </svg>
+              </div>
+              <h4 class="pillar-title">Accessible Legal Education</h4>
+              <p class="pillar-desc">
+                Leading The Central Law College to prepare ethical, community-minded advocates for over four decades.
+              </p>
+              <a href="#the-central-law-college" class="pillar-link">Learn More &rarr;</a>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="pillar-card tilt-card reveal-item anim-pop seq-3">
+              <div class="pillar-top-stripe"></div>
+              <div class="pillar-icon-box float-emblem">
+                <!-- Premium Academic Campus Emblem -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  <circle cx="12" cy="19" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <h4 class="pillar-title">Wholesome Schooling</h4>
+              <p class="pillar-desc">
+                Guiding Central Learning Campus, a residential CBSE school in Yercaud dedicated to healthy childhood development.
+              </p>
+              <a href="#central-learning-campus" class="pillar-link">Learn More &rarr;</a>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar-card tilt-card reveal-item anim-pop seq-4">
+              <div class="pillar-top-stripe"></div>
+              <div class="pillar-icon-box float-emblem">
+                <!-- Premium Mediation / Handshake Emblem -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                  <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2-2"/>
+                  <path d="m18 10 1.3-1.3a1 1 0 0 0 0-1.4l-3.6-3.6a1 1 0 0 0-1.4 0L13 5"/>
+                  <path d="m2 14 6 6"/>
+                  <path d="m14 2 8 8"/>
+                  <path d="M9 13.5 4 8.5a1 1 0 0 1 0-1.4l3.6-3.6a1 1 0 0 1 1.4 0l4.5 4.5"/>
+                  <path d="M5.5 10 9 13.5"/>
+                </svg>
+              </div>
+              <h4 class="pillar-title">Consensual Justice</h4>
+              <p class="pillar-desc">
+                Spearheading CEMA (We Solve) to help families, farmers, and businesses talk through their disagreements outside of court.
+              </p>
+              <a href="#cema" class="pillar-link">Learn More &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         2. ABOUT SARAVANAN DHANAPALAN
+    ════════════════════════════════════════════════ -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-tag reveal-item anim-slide-down seq-1">Dossier</span>
+          <h2 class="section-title reveal-item anim-curtain seq-2">About Saravanan Dhanapalan</h2>
+          <div class="title-underline reveal-item anim-pop seq-3"></div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Portrait at Office Desk (Slide-Right + Pop Badge) -->
+          <div class="about-visual reveal-item anim-slide-right seq-1">
+            <div class="desk-portrait-frame zoomable-portrait shimmer-sweep" data-caption="Saravanan Dhanapalan">
+              <div class="frame-maroon-bevel"></div>
+              <img src="images/saravanan-office.jpg?v=3" alt="Saravanan Dhanapalan in Office" class="desk-portrait-img anim-zoom-img">
+            </div>
+            <div class="portrait-glass-badge reveal-item anim-pop seq-2">
+              <span class="badge-num">23+</span>
+              <span class="badge-txt">Years of Dedicated Legal Service</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Narrative Blocks revealing with 3D Flip-Up -->
+          <div class="about-narrative-flow">
+            <!-- Block 1 -->
+            <article class="bio-block tilt-card reveal-item anim-flip-up seq-2">
+              <div class="bio-block-header">
+                <div class="bio-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+                <h3 class="bio-heading">Early Life and Legal Career</h3>
+              </div>
+              <div class="bio-content">
+                <p>
+                  Saravanan Dhanapalan entered the legal profession in 2003. Practicing before the Madras High Court and trial courts, he trained under respected senior counsel, learning that a true advocate is not just someone who argues cases, but someone who listens carefully, protects the truth, and shields the vulnerable.
+                </p>
+                <p>
+                  Over the past two decades, his legal practice has covered civil law, constitutional matters, and public interest issues, always upholding fair play and strict professional ethics.
+                </p>
+              </div>
+            </article>
+
+            <!-- Block 2 -->
+            <article class="bio-block tilt-card reveal-item anim-flip-up seq-3">
+              <div class="bio-block-header">
+                <div class="bio-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9s-9 4.03-9 9a9 9 0 0 0 9 9Z"/>
+                    <path d="M12 7v5l3 3"/>
+                  </svg>
+                </div>
+                <h3 class="bio-heading">Continuing a Respected Legacy</h3>
+              </div>
+              <div class="bio-content">
+                <p>
+                  His father, the late Prof. R. V. Dhanapalan, was a renowned legal scholar who believed that education was the surest way to lift families out of hardship. In 1984, Prof. Dhanapalan established The Central Law College as the first private law college. Saravanan Dhanapalan took up this mantle, carrying forward his family's commitment to keep top-quality legal learning accessible to rural and middle-class youth.
+                </p>
+              </div>
+            </article>
+
+            <!-- Block 3 -->
+            <article class="bio-block tilt-card reveal-item anim-flip-up seq-4">
+              <div class="bio-block-header">
+                <div class="bio-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                </div>
+                <h3 class="bio-heading">Service to the Bar and Community</h3>
+              </div>
+              <div class="bio-content">
+                <p>
+                  Beyond his law office, Saravanan Dhanapalan was elected by fellow lawyers to serve as Co-Chairman of the Bar Council of Tamil Nadu and Puducherry. In this role, he worked directly to support junior advocates, ensure high standards of courtroom conduct, and protect the welfare of lawyers across the state. Whenever natural disasters like floods have struck the region, he and his team have taken to the ground to deliver essential food, medicine, and rebuilding aid to affected families.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         3. INSTITUTIONAL LEADERSHIP
+    ════════════════════════════════════════════════ -->
+    <section id="institutions" class="section institutions-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-tag reveal-item anim-slide-down seq-1">Governance &amp; Stewardship</span>
+          <h2 class="section-title reveal-item anim-curtain seq-2">Institutional Leadership</h2>
+          <div class="title-underline reveal-item anim-pop seq-3"></div>
+        </div>
+
+        <div class="institutions-cards-wrapper">
+          <!-- Institution 1: The Central Law College -->
+          <div class="institution-card tilt-card reveal-item anim-flip-up seq-1" id="the-central-law-college">
+            <div class="inst-header">
+              <div class="inst-brand">
+                <div class="inst-vector-emblem">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="M7 21h10M12 3v18"/>
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+                  </svg>
+                </div>
+                <div class="inst-title-group">
+                  <h3 class="inst-name">The Central Law College</h3>
+                  <p class="inst-sub">Affiliated with The Tamil Nadu Dr. Ambedkar Law University | Approved by the Bar Council of India</p>
+                </div>
+              </div>
+              <a href="https://centrallawcollege.com" target="_blank" rel="noopener noreferrer" class="inst-portal-btn">
+                <span>centrallawcollege.com</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <p class="inst-lead reveal-item anim-curtain seq-2">
+              Established in 1984, The Central Law College is one of South India's most established law institutions. Under the leadership of Chairman Saravanan Dhanapalan, the college combines traditional legal theory with direct community service.
+            </p>
+
+            <div class="inst-points-grid">
+              <div class="inst-point reveal-item anim-pop seq-3">
+                <div class="point-badge">1</div>
+                <div class="point-body">
+                  <h4 class="point-title">Learning Real Law</h4>
+                  <p class="point-desc">Students do not just read law books; they participate in mock court trials, shadow working advocates, and run free legal aid camps for villagers who cannot afford formal legal help.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-4">
+                <div class="point-badge">2</div>
+                <div class="point-body">
+                  <h4 class="point-title">Focus on Integrity</h4>
+                  <p class="point-desc">The institution emphasizes that honesty and moral courage matter just as much as legal knowledge.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-5">
+                <div class="point-badge">3</div>
+                <div class="point-body">
+                  <h4 class="point-title">A Living History</h4>
+                  <p class="point-desc">Over four decades, the college has graduated thousands of lawyers, magistrates, public prosecutors, and civic leaders who serve across the country today.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution 2: Central Learning Campus, Yercaud -->
+          <div class="institution-card tilt-card reveal-item anim-flip-up seq-1" id="central-learning-campus">
+            <div class="inst-header">
+              <div class="inst-brand">
+                <div class="inst-vector-emblem">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <path d="m14 18 4-4-4-4"/>
+                    <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                    <path d="m2 17 10 5 10-5"/>
+                    <path d="m2 12 10 5 10-5"/>
+                  </svg>
+                </div>
+                <div class="inst-title-group">
+                  <h3 class="inst-name">Central Learning Campus, Yercaud</h3>
+                  <p class="inst-sub">Fully Residential Co-Educational CBSE School</p>
+                </div>
+              </div>
+              <a href="https://centrallearningcampus.com" target="_blank" rel="noopener noreferrer" class="inst-portal-btn">
+                <span>centrallearningcampus.com</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <p class="inst-lead reveal-item anim-curtain seq-2">
+              Set in the calm, natural hills of Yercaud, Central Learning Campus was established to give children an unhurried, healthy childhood away from city traffic, excessive screen time, and unnecessary academic anxiety.
+            </p>
+
+            <div class="inst-points-grid">
+              <div class="inst-point reveal-item anim-pop seq-3">
+                <div class="point-badge">1</div>
+                <div class="point-body">
+                  <h4 class="point-title">A Complete Second Home</h4>
+                  <p class="point-desc">With teachers and pastoral staff living on campus, students grow in a safe, caring, and disciplined family atmosphere.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-4">
+                <div class="point-badge">2</div>
+                <div class="point-body">
+                  <h4 class="point-title">Balanced Growth</h4>
+                  <p class="point-desc">Along with rigorous CBSE academics, every child takes part in daily sports, track and field, practical hobbies, reading, and environmental projects.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-5">
+                <div class="point-badge">3</div>
+                <div class="point-body">
+                  <h4 class="point-title">Life-Ready Values</h4>
+                  <p class="point-desc">The school focuses on building self-reliance, politeness, physical stamina, and respect for elders and society.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution 3: Centre for Mediation and Arbitration (CEMA – We Solve) -->
+          <div class="institution-card tilt-card reveal-item anim-flip-up seq-1" id="cema">
+            <div class="inst-header">
+              <div class="inst-brand">
+                <div class="inst-vector-emblem">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                    <path d="M2 12h20"/>
+                  </svg>
+                </div>
+                <div class="inst-title-group">
+                  <h3 class="inst-name">Centre for Mediation and Arbitration (CEMA – We Solve)</h3>
+                  <p class="inst-sub">Institutional Alternative Dispute Resolution</p>
+                </div>
+              </div>
+              <a href="https://cemawesolve.org" target="_blank" rel="noopener noreferrer" class="inst-portal-btn">
+                <span>cemawesolve.org</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <p class="inst-lead reveal-item anim-curtain seq-2">
+              Court cases often take years, cost immense amounts of money, and permanently break family or business relationships. Saravanan Dhanapalan established CEMA as a sensible, peaceful alternative.
+            </p>
+
+            <div class="inst-points-grid">
+              <div class="inst-point reveal-item anim-pop seq-3">
+                <div class="point-badge">1</div>
+                <div class="point-body">
+                  <h4 class="point-title">Dialogue Over Division</h4>
+                  <p class="point-desc">CEMA provides a quiet, neutral space where opposing parties sit together with an experienced mediator to talk through their differences openly.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-4">
+                <div class="point-badge">2</div>
+                <div class="point-body">
+                  <h4 class="point-title">Keeping Control in Your Hands</h4>
+                  <p class="point-desc">In court, a stranger makes the decision for you. In mediation, both sides work out a fair agreement they can live with.</p>
+                </div>
+              </div>
+
+              <div class="inst-point reveal-item anim-pop seq-5">
+                <div class="point-badge">3</div>
+                <div class="point-body">
+                  <h4 class="point-title">Saving Time and Dignity</h4>
+                  <p class="point-desc">Most matters, whether related to family property, business partnerships, or contract issues, are resolved swiftly and confidentially, allowing both sides to walk away with their peace of mind intact.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         4. PUBLIC LEADERSHIP & PROFESSIONAL SERVICE
+    ════════════════════════════════════════════════ -->
+    <section id="leadership" class="section leadership-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-tag reveal-item anim-slide-down seq-1">Public Mandate &amp; Service</span>
+          <h2 class="section-title reveal-item anim-curtain seq-2">Public Leadership &amp; Professional Service</h2>
+          <div class="title-underline reveal-item anim-pop seq-3"></div>
+        </div>
+
+        <div class="leadership-cards-grid">
+          <!-- Card 1 -->
+          <div class="lead-card tilt-card reveal-item anim-pop seq-1">
+            <div class="lead-card-icon float-emblem">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                <path d="M4 22h16"/>
+                <path d="m2 7 10-5 10 5v2H2z"/>
+                <path d="M6 9v10M10 9v10M14 9v10M18 9v10"/>
+              </svg>
+            </div>
+            <div class="lead-card-body">
+              <h3 class="lead-card-title">Bar Council Governance</h3>
+              <p class="lead-card-desc">
+                Served as elected Member and Co-Chairman of the Bar Council of Tamil Nadu and Puducherry, participating directly in enrollment and disciplinary oversight.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="lead-card tilt-card reveal-item anim-pop seq-2">
+            <div class="lead-card-icon float-emblem">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="lead-card-body">
+              <h3 class="lead-card-title">University Guidance</h3>
+              <p class="lead-card-desc">
+                Served as a Senate Member of The Tamil Nadu Dr. Ambedkar Law University, Chennai, and as an Executive Council Member of Tamil Nadu National Law University, Tiruchirappalli.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="lead-card tilt-card reveal-item anim-pop seq-3">
+            <div class="lead-card-icon float-emblem">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="lead-card-body">
+              <h3 class="lead-card-title">Certified Mediation</h3>
+              <p class="lead-card-desc">
+                Accredited Mediator and Arbitrator with the Indian Institute of Arbitration &amp; Mediation, promoting practical conflict resolution nationwide.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="lead-card tilt-card reveal-item anim-pop seq-4">
+            <div class="lead-card-icon float-emblem">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="premium-vector-icon">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <div class="lead-card-body">
+              <h3 class="lead-card-title">Community Relief</h3>
+              <p class="lead-card-desc">
+                Directed ground-level humanitarian relief efforts during regional floods, cyclones, and community crises, supplying food packages, clothing, and shelter materials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         5. CONTACT & INSTITUTIONAL DESK
+    ════════════════════════════════════════════════ -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-tag reveal-item anim-slide-down seq-1">Direct Secretariat</span>
+          <h2 class="section-title reveal-item anim-curtain seq-2">Contact &amp; Institutional Desk</h2>
+          <div class="title-underline reveal-item anim-pop seq-3"></div>
+        </div>
+
+        <div class="contact-desk-grid">
+          <!-- Contact Inquiry Form (Slide-Right + Pop) -->
+          <div class="inquiry-form-card reveal-item anim-slide-right seq-1">
+            <div class="office-badge">Direct Desk</div>
+            <h3 class="office-name">Send an Inquiry</h3>
+
+            <form id="contactInquiryForm" class="inquiry-form">
+              <div class="form-group">
+                <label for="contactName" class="form-label">Name</label>
+                <input type="text" id="contactName" name="name" class="form-control" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">Email</label>
+                  <input type="email" id="contactEmail" name="email" class="form-control" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPhone" class="form-label">Phone Number</label>
+                  <input type="tel" id="contactPhone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactPurpose" class="form-label">Purpose</label>
+                <textarea id="contactPurpose" name="purpose" rows="3" class="form-control form-textarea" placeholder="Write the purpose of your inquiry..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary form-submit-btn shimmer-sweep">
+                <span>Submit Inquiry</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+
+              <div id="formStatus" class="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Direct Portals (Slide-Left + Staggered Pop Links) -->
+          <div class="direct-portals-card reveal-item anim-slide-left seq-2">
+            <h3 class="portals-title">Direct Portals</h3>
+
+            <div class="portals-list">
+              <!-- Portal 1 -->
+              <a href="https://centrallawcollege.com" target="_blank" rel="noopener noreferrer" class="portal-link-item reveal-item anim-pop seq-3">
+                <div class="portal-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+                    <path d="M7 21h10M12 3v18"/>
+                  </svg>
+                </div>
+                <div class="portal-info">
+                  <span class="portal-category">Law Admissions &amp; Legal Education</span>
+                  <span class="portal-url">centrallawcollege.com</span>
+                </div>
+                <span class="portal-arrow">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+
+              <!-- Portal 2 -->
+              <a href="https://centrallearningcampus.com" target="_blank" rel="noopener noreferrer" class="portal-link-item reveal-item anim-pop seq-4">
+                <div class="portal-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </div>
+                <div class="portal-info">
+                  <span class="portal-category">School Inquiries &amp; Campus Visits</span>
+                  <span class="portal-url">centrallearningcampus.com</span>
+                </div>
+                <span class="portal-arrow">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+
+              <!-- Portal 3 -->
+              <a href="https://cemawesolve.org" target="_blank" rel="noopener noreferrer" class="portal-link-item reveal-item anim-pop seq-5">
+                <div class="portal-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m11 17 2 2a1 1 0 0 0 1.4 0l4.3-4.3a1 1 0 0 0 0-1.4l-2-2"/>
+                    <path d="m18 10 1.3-1.3a1 1 0 0 0 0-1.4l-3.6-3.6a1 1 0 0 0-1.4 0L13 5"/>
+                    <path d="m2 14 6 6"/>
+                    <path d="m14 2 8 8"/>
+                  </svg>
+                </div>
+                <div class="portal-info">
+                  <span class="portal-category">Mediation Support &amp; Dispute Settling</span>
+                  <span class="portal-url">cemawesolve.org</span>
+                </div>
+                <span class="portal-arrow">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <span class="footer-brand">Saravanan Dhanapalan</span>
+        <span class="footer-sub">Advocate · Legal Educator · Institution-Builder</span>
+      </div>
+      <div class="footer-portals">
+        <a href="https://centrallawcollege.com" target="_blank" rel="noopener noreferrer">centrallawcollege.com</a>
+        <span class="footer-sep">·</span>
+        <a href="https://centrallearningcampus.com" target="_blank" rel="noopener noreferrer">centrallearningcampus.com</a>
+        <span class="footer-sep">·</span>
+        <a href="https://cemawesolve.org" target="_blank" rel="noopener noreferrer">cemawesolve.org</a>
+      </div>
+      <div class="footer-right">
+        <a href="#home" class="back-to-top" aria-label="Back to Top">
+          <span>&uarr; Back to Top</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Inquiry Pop-Up Trigger -->
+  <button type="button" class="floating-inquiry-fab shimmer-sweep" id="openInquiryModal" aria-label="Send an Inquiry">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    <span>Send an Inquiry</span>
+  </button>
+
+  <!-- Pop-Up Modal: Quick Inquiry -->
+  <div class="luxury-modal-overlay" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalInquiryTitle">
+    <div class="luxury-modal-box">
+      <button type="button" class="modal-close-btn" data-close-modal="inquiryModal" aria-label="Close">&times;</button>
+      <div class="office-badge">Direct Desk</div>
+      <h3 class="office-name" id="modalInquiryTitle">Send an Inquiry</h3>
+
+      <form id="modalInquiryForm" class="inquiry-form">
+        <div class="form-group">
+          <label for="modalName" class="form-label">Name</label>
+          <input type="text" id="modalName" name="name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="modalEmail" class="form-label">Email</label>
+            <input type="email" id="modalEmail" name="email" class="form-control" placeholder="Enter your email address" required>
+          </div>
+
+          <div class="form-group">
+            <label for="modalPhone" class="form-label">Phone Number</label>
+            <input type="tel" id="modalPhone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalPurpose" class="form-label">Purpose</label>
+          <textarea id="modalPurpose" name="purpose" rows="3" class="form-control form-textarea" placeholder="Write the purpose of your inquiry..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit-btn shimmer-sweep">
+          <span>Submit Inquiry</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+
+        <div id="modalFormStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pop-Up Modal: Portrait Lightbox -->
+  <div class="luxury-modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Portrait Preview">
+    <div class="luxury-modal-box lightbox-box">
+      <button type="button" class="modal-close-btn" data-close-modal="lightboxModal" aria-label="Close">&times;</button>
+      <img src="" alt="Saravanan Dhanapalan" id="lightboxImg" class="lightbox-img">
+      <div class="lightbox-caption" id="lightboxCaption">Saravanan Dhanapalan</div>
+    </div>
+  </div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
