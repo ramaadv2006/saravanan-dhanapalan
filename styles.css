@@ -9,8 +9,8 @@
   --maroon-deepest: #160206;
   --maroon-dark: #22040b;
   --maroon-surface: #2e0610;
-  --maroon-card: rgba(46, 6, 16, 0.82);
-  --maroon-card-hover: rgba(68, 9, 24, 0.96);
+  --maroon-card: rgba(42, 6, 15, 0.94);
+  --maroon-card-hover: rgba(62, 9, 22, 0.98);
   --maroon-card-solid: #3b0815;
   --maroon-accent: #610e20;
   --maroon-bright: #7c1229;
@@ -81,6 +81,8 @@ html {
   color: var(--text-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -88,13 +90,14 @@ body {
   background: var(--maroon-deepest);
   color: var(--text-body);
   line-height: 1.75;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   position: relative;
 }
 
 /* ────────────────────────────────────────────────
-   PERMANENT BACKGROUND ANIMATION (Canvas & Fluid Drifting Orbs)
-   "website background la etha animation permanent ahh run agura mari panni kudu"
+   PERMANENT BACKGROUND ANIMATION (GPU-Optimized Radials + Canvas)
    ──────────────────────────────────────────────── */
 .ambient-canvas {
   position: fixed;
@@ -109,71 +112,51 @@ body {
 .ambient-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(100px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.38;
   will-change: transform;
 }
 
 .orb-maroon-1 {
-  width: 620px;
-  height: 620px;
-  background: radial-gradient(circle, #7e122b 0%, transparent 70%);
-  top: -120px;
-  left: -100px;
-  animation: orbDrift1 24s infinite alternate ease-in-out;
+  width: 580px;
+  height: 580px;
+  background: radial-gradient(circle, rgba(126, 18, 43, 0.36) 0%, rgba(126, 18, 43, 0.12) 45%, transparent 72%);
+  top: -160px;
+  left: -140px;
+  animation: orbDrift1 26s infinite alternate ease-in-out;
 }
 
 .orb-peach-1 {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(254, 214, 159, 0.28) 0%, transparent 70%);
-  top: 30%;
-  right: -120px;
-  animation: orbDrift2 28s infinite alternate ease-in-out;
-}
-
-.orb-maroon-2 {
-  width: 650px;
-  height: 650px;
-  background: radial-gradient(circle, #5b0d1e 0%, transparent 70%);
-  bottom: -150px;
-  left: 15%;
-  animation: orbDrift3 32s infinite alternate ease-in-out;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(254, 214, 159, 0.16) 0%, rgba(254, 214, 159, 0.05) 45%, transparent 72%);
+  top: 28%;
+  right: -160px;
+  animation: orbDrift2 30s infinite alternate ease-in-out;
 }
 
 .orb-peach-2 {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(244, 190, 120, 0.22) 0%, transparent 70%);
-  bottom: 12%;
-  right: 22%;
-  animation: orbDrift4 26s infinite alternate ease-in-out;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(244, 190, 120, 0.14) 0%, rgba(244, 190, 120, 0.04) 45%, transparent 72%);
+  bottom: 5%;
+  left: 10%;
+  animation: orbDrift3 34s infinite alternate ease-in-out;
 }
 
 @keyframes orbDrift1 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(120px, 80px) scale(1.12); }
-  100% { transform: translate(60px, 160px) scale(0.95); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(80px, 110px, 0); }
 }
 
 @keyframes orbDrift2 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-100px, -90px) scale(1.15); }
-  100% { transform: translate(-160px, 60px) scale(0.92); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-90px, -60px, 0); }
 }
 
 @keyframes orbDrift3 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(140px, -100px) scale(1.08); }
-  100% { transform: translate(-80px, -140px) scale(1.18); }
-}
-
-@keyframes orbDrift4 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-110px, 110px) scale(0.9); }
-  100% { transform: translate(90px, -80px) scale(1.1); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(70px, -90px, 0); }
 }
 
 /* Subtle Architectural Filigree Lattice */
@@ -182,14 +165,9 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.25;
-  background-image:
-    radial-gradient(rgba(254, 214, 159, 0.22) 1px, transparent 1px),
-    linear-gradient(to right, rgba(254, 214, 159, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(254, 214, 159, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px, 96px 96px, 96px 96px;
-  mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
-  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(254, 214, 159, 0.2) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
 .container {
@@ -206,56 +184,54 @@ body {
    ──────────────────────────────────────────────── */
 .reveal-item {
   opacity: 0;
-  transform: translateY(35px);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 0.85s var(--ease-spring),
-    transform 0.85s var(--ease-spring),
-    filter 0.85s var(--ease-spring);
-  will-change: opacity, transform, filter;
+    opacity 0.55s var(--ease-spring),
+    transform 0.6s var(--ease-spring);
+  will-change: opacity, transform;
 }
 
 /* 1. Elastic Spring Pop-Up */
 .reveal-item.anim-pop {
-  transform: scale(0.84) translateY(28px);
+  transform: scale(0.9) translate3d(0, 20px, 0);
   transition:
-    opacity 0.7s ease-out,
-    transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 0.5s ease-out,
+    transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* 2. Editorial Curtain Blur-to-Sharp Reveal */
+/* 2. Editorial Curtain Reveal (GPU-only transform + opacity, zero blur jank) */
 .reveal-item.anim-curtain {
-  transform: translateY(30px);
-  filter: blur(6px);
+  transform: translate3d(0, 22px, 0);
 }
 
 /* 3. Slide Down */
 .reveal-item.anim-slide-down {
-  transform: translateY(-34px);
+  transform: translate3d(0, -24px, 0);
 }
 
 /* 4. Slide Right (from left) */
 .reveal-item.anim-slide-right {
-  transform: translateX(-55px) scale(0.96);
+  transform: translate3d(-32px, 0, 0) scale(0.98);
 }
 
 /* 5. Slide Left (from right) */
 .reveal-item.anim-slide-left {
-  transform: translateX(55px) scale(0.96);
+  transform: translate3d(32px, 0, 0) scale(0.98);
 }
 
 /* 6. 3D Perspective Card Flip-Up */
 .reveal-item.anim-flip-up {
-  transform: perspective(1100px) rotateX(10deg) translateY(45px) scale(0.96);
+  transform: perspective(1000px) rotateX(7deg) translate3d(0, 28px, 0) scale(0.97);
   transform-origin: center top;
   transition:
-    opacity 0.9s ease-out,
-    transform 1s var(--ease-spring);
+    opacity 0.55s ease-out,
+    transform 0.65s var(--ease-spring);
 }
 
 /* 7. Portrait Zoom-Settle inside Frame */
 .anim-zoom-img {
-  transform: scale(1.1);
-  transition: transform 1.25s var(--ease-spring);
+  transform: scale(1.06);
+  transition: transform 0.8s var(--ease-spring);
 }
 
 .reveal-item.revealed .anim-zoom-img {
@@ -264,17 +240,16 @@ body {
 
 .reveal-item.revealed {
   opacity: 1 !important;
-  transform: perspective(1100px) rotateX(0deg) translate(0, 0) scale(1) !important;
-  filter: blur(0) !important;
+  transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1) !important;
 }
 
-/* Cascade Stagger Delays */
-.seq-1 { transition-delay: 0.06s; }
-.seq-2 { transition-delay: 0.16s; }
-.seq-3 { transition-delay: 0.28s; }
-.seq-4 { transition-delay: 0.40s; }
-.seq-5 { transition-delay: 0.52s; }
-.seq-6 { transition-delay: 0.64s; }
+/* Snappy Cascade Stagger Delays */
+.seq-1 { transition-delay: 0.03s; }
+.seq-2 { transition-delay: 0.09s; }
+.seq-3 { transition-delay: 0.15s; }
+.seq-4 { transition-delay: 0.21s; }
+.seq-5 { transition-delay: 0.27s; }
+.seq-6 { transition-delay: 0.33s; }
 
 /* Continuous Micro-Animations */
 @keyframes floatEmblem {
@@ -381,14 +356,12 @@ body {
   left: 0;
   width: 100%;
   height: var(--nav-height);
-  background: rgba(22, 2, 6, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(22, 2, 6, 0.96);
   border-bottom: 1px solid var(--border-peach-subtle);
   z-index: 999;
   display: flex;
   align-items: center;
-  transition: all 0.35s ease;
+  transition: height 0.25s ease, border-color 0.25s ease;
 }
 
 .header-nav.scrolled {
@@ -414,11 +387,13 @@ body {
   gap: 14px;
   text-decoration: none;
   color: var(--text-white);
+  min-width: 0;
 }
 
 .crest-monogram {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -438,6 +413,7 @@ body {
 .brand-details {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
@@ -561,15 +537,14 @@ body {
   top: 100%;
   left: 0;
   width: 100%;
-  background: rgba(26, 3, 8, 0.98);
-  backdrop-filter: blur(20px);
+  background: rgba(24, 3, 7, 0.98);
   border-bottom: 1px solid var(--border-peach-mid);
   padding: 24px;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
   opacity: 0;
   transform: translateY(-10px);
   pointer-events: none;
-  transition: all 0.3s var(--ease-spring);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-spring);
 }
 
 .mobile-drawer.open {
@@ -605,8 +580,10 @@ body {
    GENERAL SECTION STYLES
    ──────────────────────────────────────────────── */
 .section {
+  width: 100%;
   padding: 110px 0 95px;
   position: relative;
+  overflow-x: clip;
   border-bottom: 1px solid rgba(254, 214, 159, 0.08);
 }
 
@@ -759,8 +736,6 @@ body {
   align-items: center;
   margin-bottom: 80px;
   background: var(--maroon-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-lg);
   padding: 42px;
@@ -926,7 +901,6 @@ body {
 
 .pillar-card {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-md);
   padding: 36px 30px;
@@ -1066,7 +1040,6 @@ body {
 
 .portrait-glass-badge {
   background: var(--maroon-card);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--border-peach-mid);
   border-radius: var(--radius-sm);
   padding: 14px 22px;
@@ -1106,7 +1079,6 @@ body {
 
 .bio-block {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-md);
   padding: 36px 32px;
@@ -1174,7 +1146,6 @@ body {
 
 .institution-card {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-lg);
   padding: 44px 40px;
@@ -1338,7 +1309,6 @@ body {
 
 .lead-card {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-md);
   padding: 36px 32px;
@@ -1405,7 +1375,6 @@ body {
 
 .inquiry-form-card {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-lg);
   padding: 40px 36px;
@@ -1522,7 +1491,6 @@ body {
 
 .direct-portals-card {
   background: var(--maroon-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border-peach-subtle);
   border-radius: var(--radius-lg);
   padding: 44px 36px;
@@ -1703,14 +1671,20 @@ body {
 
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
+  }
+
+  .about-visual {
+    position: static;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
   }
 
   .desk-portrait-frame {
     position: relative;
     top: 0;
-    max-width: 500px;
-    margin: 0 auto;
+    width: 100%;
   }
 
   .inst-points-grid {
@@ -1731,6 +1705,39 @@ body {
 }
 
 @media (max-width: 768px) {
+  .container,
+  .nav-container {
+    padding: 0 16px;
+  }
+
+  .ambient-orb {
+    display: none;
+  }
+
+  .crest-monogram {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-crest {
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 0.98rem;
+  }
+
+  .brand-title {
+    font-size: 0.56rem;
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+  }
+
+  .menu-toggle {
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
   .desktop-nav {
     display: none;
   }
@@ -1743,8 +1750,54 @@ body {
     display: block;
   }
 
+  .section {
+    padding: 88px 0 68px;
+  }
+
+  .hero-section {
+    padding-top: calc(var(--nav-height) + 28px);
+  }
+
+  .hero-banner {
+    margin-bottom: 36px;
+  }
+
+  .peach-badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+    padding: 6px 14px;
+    max-width: 100%;
+  }
+
   .hero-tagline {
-    font-size: 1.85rem;
+    font-size: 1.52rem;
+    line-height: 1.32;
+  }
+
+  .tagline-line + .tagline-line {
+    margin-top: 6px;
+  }
+
+  .hero-overview-grid {
+    padding: 20px 16px;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .overview-title {
+    font-size: 1.65rem;
+  }
+
+  .overview-text {
+    font-size: 0.98rem;
+  }
+
+  .overview-actions {
+    flex-direction: column;
+  }
+
+  .overview-actions .btn {
+    width: 100%;
   }
 
   .form-row-2 {
@@ -1752,15 +1805,53 @@ body {
   }
 
   .section-title {
-    font-size: 1.95rem;
+    font-size: 1.85rem;
+  }
+
+  .pillar-card,
+  .bio-block,
+  .lead-card,
+  .inquiry-form-card,
+  .direct-portals-card {
+    padding: 24px 18px;
   }
 
   .institution-card {
-    padding: 28px 20px;
+    padding: 26px 18px;
+  }
+
+  .inst-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .inst-name {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
+  }
+
+  .inst-portal-btn {
+    max-width: 100%;
+    font-size: 0.84rem;
+  }
+
+  .lead-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .portal-link-item {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .portal-url {
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .site-footer {
+    padding-bottom: 84px;
   }
 
   .footer-container {
@@ -1770,10 +1861,10 @@ body {
   }
 
   .floating-inquiry-fab {
-    bottom: 18px;
-    right: 18px;
-    padding: 12px 18px;
-    font-size: 0.86rem;
+    bottom: 14px;
+    right: 14px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
   }
 }
 

@@ -38,55 +38,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 120);
 
-  // 2. SCROLL PROGRESS BAR & STICKY HEADER COMPACTING
+  // 2. SCROLL PROGRESS BAR, HEADER COMPACTING & CACHED SCROLLSPY (rAF-Throttled)
   const progressBar = document.getElementById('progressBar');
   const navbar = document.getElementById('navbar');
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navLinks = Array.from(document.querySelectorAll('.desktop-nav .nav-link'));
+  let sectionBounds = [];
+  let maxScroll = 1;
+  let scrollTicking = false;
+
+  function cacheLayoutMetrics() {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+    sectionBounds = sections.map(sec => ({
+      id: sec.getAttribute('id'),
+      top: sec.offsetTop,
+      bottom: sec.offsetTop + sec.offsetHeight
+    }));
+  }
+
+  function onScrollFrame() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+    if (progressBar) {
+      progressBar.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+    }
+
+    if (navbar) {
+      navbar.classList.toggle('scrolled', scrollTop > 35);
+    }
+
+    const scrollPos = scrollTop + 130;
+    for (let i = 0; i < sectionBounds.length; i++) {
+      const s = sectionBounds[i];
+      if (scrollPos >= s.top && scrollPos < s.bottom) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${s.id}`);
+        });
+        break;
+      }
+    }
+
+    scrollTicking = false;
+  }
+
+  cacheLayoutMetrics();
+  window.addEventListener('resize', cacheLayoutMetrics, { passive: true });
+  window.addEventListener('load', cacheLayoutMetrics, { passive: true });
 
   window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    
-    // Live Peach-Yellow Progress Bar
-    if (docHeight > 0 && progressBar) {
-      const progress = (scrollTop / docHeight) * 100;
-      progressBar.style.width = `${progress}%`;
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
     }
-
-    // Header compaction on scroll
-    if (navbar) {
-      if (scrollTop > 35) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    }
-
-    // ScrollSpy active link update
-    updateActiveNavLink();
   }, { passive: true });
-
-  // 3. SCROLLSPY (Highlight active section in top navbar)
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.desktop-nav .nav-link');
-
-  function updateActiveNavLink() {
-    const scrollPos = window.scrollY + 130;
-
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }
 
   // 4. MOBILE HAMBURGER MENU TOGGLE
   const menuToggle = document.getElementById('menuToggle');
@@ -147,11 +151,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. PERMANENT BACKGROUND CANVAS ANIMATION (Floating Peach & Amber Particles)
-  // "website background la etha animation permanent ahh run agura mari panni kudu"
+  // 6. PERMANENT BACKGROUND CANVAS ANIMATION (Fast Pre-Rendered Particle Sprites)
   const canvas = document.getElementById('ambientCanvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (canvas && !reducedMotionQuery.matches) {
+    const ctx = canvas.getContext('2d', { alpha: true });
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -160,8 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
       height = canvas.height = window.innerHeight;
     }, { passive: true });
 
-    const particleCount = Math.min(55, Math.floor(window.innerWidth / 24));
-    const particles = [];
     const colors = [
       '254, 214, 159', // Peach Yellow
       '255, 223, 186', // Luminous Light Peach
@@ -169,69 +171,88 @@ document.addEventListener('DOMContentLoaded', () => {
       '230, 160, 80'   // Golden Honey
     ];
 
+    // Pre-render radial sprites once (avoids per-frame gradient allocation)
+    const spriteSize = 24;
+    const halfSprite = spriteSize / 2;
+    const sprites = colors.map(rgb => {
+      const off = document.createElement('canvas');
+      off.width = spriteSize;
+      off.height = spriteSize;
+      const octx = off.getContext('2d');
+      const grad = octx.createRadialGradient(halfSprite, halfSprite, 0, halfSprite, halfSprite, halfSprite);
+      grad.addColorStop(0, `rgba(${rgb}, 0.9)`);
+      grad.addColorStop(0.38, `rgba(${rgb}, 0.4)`);
+      grad.addColorStop(1, `rgba(${rgb}, 0)`);
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, spriteSize, spriteSize);
+      return off;
+    });
+
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 18 : 32;
+    const particles = [];
+
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: Math.random() * 2.2 + 1.2,
-        baseAlpha: Math.random() * 0.45 + 0.18,
-        alpha: 0.3,
+        size: (Math.random() * 6 + 7),
+        baseAlpha: Math.random() * 0.38 + 0.16,
         pulse: Math.random() * Math.PI * 2,
-        pulseSpeed: Math.random() * 0.025 + 0.012,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: -(Math.random() * 0.38 + 0.16),
-        rgb: colors[Math.floor(Math.random() * colors.length)]
+        pulseSpeed: Math.random() * 0.02 + 0.01,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -(Math.random() * 0.34 + 0.14),
+        sprite: sprites[i % sprites.length]
       });
     }
 
     let mouseX = -1000;
     let mouseY = -1000;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    }, { passive: true });
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (hasFinePointer) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      }, { passive: true });
+    }
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, width, height);
+    let lastFrameTime = 0;
+    const minFrameMs = isMobile ? 33 : 20; // Cap ~30fps mobile / ~50fps desktop for ultra-smooth scrolling
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+    function animateParticles(now) {
+      if (!document.hidden && now - lastFrameTime >= minFrameMs) {
+        lastFrameTime = now;
+        ctx.clearRect(0, 0, width, height);
 
-        p.pulse += p.pulseSpeed;
-        p.alpha = p.baseAlpha + Math.sin(p.pulse) * 0.16;
-        p.y += p.vy;
-        p.x += p.vx + Math.sin(p.pulse) * 0.22;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.pulse += p.pulseSpeed;
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.pulse) * 0.18;
 
-        // Gentle reaction to cursor
-        const dx = p.x - mouseX;
-        const dy = p.y - mouseY;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 110) {
-          const force = (110 - dist) / 110;
-          p.x += (dx / dist) * force * 1.2;
-          p.y += (dy / dist) * force * 1.2;
+          if (hasFinePointer) {
+            const dx = p.x - mouseX;
+            const dy = p.y - mouseY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 11000 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (105 - dist) / 105;
+              p.x += (dx / dist) * force * 1.1;
+              p.y += (dy / dist) * force * 1.1;
+            }
+          }
+
+          if (p.y < -20) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+
+          ctx.globalAlpha = Math.max(0.08, Math.min(0.75, p.baseAlpha + Math.sin(p.pulse) * 0.14));
+          ctx.drawImage(p.sprite, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
         }
-
-        // Seamless boundary wrap
-        if (p.y < -15) {
-          p.y = height + 15;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -15) p.x = width + 15;
-        if (p.x > width + 15) p.x = -15;
-
-        // Render soft glowing particle
-        const currentAlpha = Math.max(0.06, Math.min(0.85, p.alpha));
-        const glowRad = p.radius * 3.2;
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowRad);
-        grad.addColorStop(0, `rgba(${p.rgb}, ${currentAlpha})`);
-        grad.addColorStop(0.35, `rgba(${p.rgb}, ${currentAlpha * 0.45})`);
-        grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, glowRad, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = 1;
       }
 
       requestAnimationFrame(animateParticles);

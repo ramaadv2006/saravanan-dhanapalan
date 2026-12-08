@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -19,10 +19,9 @@
   <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
   <div class="ambient-grid"></div>
 
-  <!-- Permanent Fluid Ambient Gradient Orbs (Continuous Motion) -->
+  <!-- Permanent Fluid Ambient Gradient Orbs (GPU-Friendly Soft Radials) -->
   <div class="ambient-orb orb-maroon-1"></div>
   <div class="ambient-orb orb-peach-1"></div>
-  <div class="ambient-orb orb-maroon-2"></div>
   <div class="ambient-orb orb-peach-2"></div>
 
   <!-- Top Scroll Progress Indicator (Peach Yellow Glow) -->
@@ -90,9 +89,6 @@
          1. HOME PAGE & MAIN BANNER
     ════════════════════════════════════════════════ -->
     <section id="home" class="section hero-section">
-      <div class="hero-ambient-orb orb-top"></div>
-      <div class="hero-ambient-orb orb-bottom"></div>
-
       <div class="container">
         <!-- Main Banner with Varied Luxury Animations -->
         <div class="hero-banner">
@@ -130,7 +126,7 @@
           <div class="hero-portrait-card reveal-item anim-slide-right seq-1">
             <div class="portrait-frame zoomable-portrait shimmer-sweep" data-caption="Saravanan Dhanapalan">
               <div class="frame-gold-border"></div>
-              <img src="images/saravanan-portrait.jpg?v=3" alt="Saravanan Dhanapalan" class="portrait-img anim-zoom-img">
+              <img src="images/saravanan-portrait.jpg?v=4" alt="Saravanan Dhanapalan" class="portrait-img anim-zoom-img" decoding="async" fetchpriority="high">
               <div class="portrait-caption">
                 <span class="caption-name">Saravanan Dhanapalan</span>
                 <span class="caption-role">Advocate &amp; Institution-Builder</span>
@@ -240,7 +236,7 @@
           <div class="about-visual reveal-item anim-slide-right seq-1">
             <div class="desk-portrait-frame zoomable-portrait shimmer-sweep" data-caption="Saravanan Dhanapalan">
               <div class="frame-maroon-bevel"></div>
-              <img src="images/saravanan-office.jpg?v=3" alt="Saravanan Dhanapalan in Office" class="desk-portrait-img anim-zoom-img">
+              <img src="images/saravanan-office.jpg?v=4" alt="Saravanan Dhanapalan in Office" class="desk-portrait-img anim-zoom-img" loading="lazy" decoding="async">
             </div>
             <div class="portrait-glass-badge reveal-item anim-pop seq-2">
               <span class="badge-num">23+</span>
@@ -757,6 +753,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
