@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animateParticles);
   }
 
-  // 7. SHARED CONTACT INQUIRY FORM HANDLER -> WHATSAPP 9444054299
+  // 7. SHARED CONTACT INQUIRY FORM HANDLER -> WHATSAPP 9444054299 & EMAIL
   function bindInquiryForm(formId, statusId, fieldPrefix) {
     const form = document.getElementById(formId);
     const statusBox = document.getElementById(statusId);
@@ -278,25 +278,38 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!name || !email || !phone || !purpose) return;
 
       const message =
-        `New Inquiry - Saravanan Dhanapalan Portfolio\n\n` +
+        `New Inquiry - Saravanan Dhanapalan Official Website\n\n` +
         `Name: ${name}\n` +
-        `Email: ${email}\n` +
+        `Email Address: ${email}\n` +
         `Phone Number: ${phone}\n` +
-        `Purpose: ${purpose}`;
+        `Purpose of Contact: ${purpose}`;
 
       const waUrl = `https://wa.me/919444054299?text=${encodeURIComponent(message)}`;
+      const mailSubject = encodeURIComponent(`Website Inquiry from ${name}`);
+      const mailBody = encodeURIComponent(message);
+      const mailUrl = `mailto:office@saravanandhanapalan.com?subject=${mailSubject}&body=${mailBody}`;
 
       statusBox.textContent = '';
       const msgText = document.createTextNode(
-        `Thank you, ${name}. Your inquiry is ready to send to +91 9444054299. `
+        `Thank you, ${name}. Your inquiry is ready to send:`
       );
-      const link = document.createElement('a');
-      link.href = waUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Click here if WhatsApp did not open automatically';
+      const actions = document.createElement('div');
+      actions.className = 'status-actions';
+
+      const waLink = document.createElement('a');
+      waLink.href = waUrl;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.textContent = 'Send via WhatsApp (+91 9444054299)';
+
+      const mailLink = document.createElement('a');
+      mailLink.href = mailUrl;
+      mailLink.textContent = 'Send via Email (office@saravanandhanapalan.com)';
+
+      actions.appendChild(waLink);
+      actions.appendChild(mailLink);
       statusBox.appendChild(msgText);
-      statusBox.appendChild(link);
+      statusBox.appendChild(actions);
       statusBox.classList.add('show');
 
       window.open(waUrl, '_blank', 'noopener,noreferrer');
