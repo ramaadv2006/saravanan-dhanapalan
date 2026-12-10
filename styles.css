@@ -1849,6 +1849,14 @@ body {
     max-width: 380px;
   }
 
+  .caption-name {
+    font-size: 0.96rem;
+  }
+
+  .caption-role {
+    font-size: 0.74rem;
+  }
+
   .overview-title {
     font-size: 1.58rem;
     margin-bottom: 14px;
@@ -2058,15 +2066,27 @@ body {
   }
 
   .footer-portals {
-    justify-content: center;
-    gap: 8px 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-sep {
+    display: none;
   }
 
   .floating-inquiry-fab {
-    bottom: 14px;
-    right: 14px;
-    padding: 10px 16px;
-    font-size: 0.82rem;
+    bottom: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
+
+  .floating-inquiry-fab span {
+    display: none;
   }
 }
 
@@ -2091,8 +2111,14 @@ body {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px var(--peach-glow);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, opacity 0.25s ease;
   animation: fabPulse 3.6s ease-in-out infinite;
+}
+
+.floating-inquiry-fab.fab-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.9);
 }
 
 .floating-inquiry-fab:hover {

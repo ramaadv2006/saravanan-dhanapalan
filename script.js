@@ -147,6 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
           top: offsetPosition,
           behavior: 'smooth'
         });
+
+        // Reveal target section items immediately on anchor navigation
+        targetElement.querySelectorAll('.reveal-item').forEach(el => {
+          el.classList.add('revealed');
+          revealObserver.unobserve(el);
+        });
       }
     });
   });
@@ -361,6 +367,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const openInquiryBtn = document.getElementById('openInquiryModal');
   if (openInquiryBtn) {
     openInquiryBtn.addEventListener('click', () => openModal('inquiryModal'));
+
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      const fabObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          openInquiryBtn.classList.toggle('fab-hidden', entry.isIntersecting);
+        });
+      }, { threshold: 0.12 });
+      fabObserver.observe(contactSection);
+    }
   }
 
   const lightboxImg = document.getElementById('lightboxImg');
