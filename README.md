@@ -13,8 +13,7 @@ Saravanan-Dhanapalan-Developer-Package/
 ├── script.js                    # Scroll reveal observer, background canvas particles, 3D tilt, modals & form logic
 ├── README.md                    # Developer setup and integration guide
 └── images/
-    ├── saravanan-portrait.jpg   # Hero portrait (1000 x 1024)
-    └── saravanan-office.jpg     # Executive desk portrait (1024 x 682)
+    └── saravanan-portrait.jpg   # Executive portrait (1000 x 1024)
 ```
 
 ---
